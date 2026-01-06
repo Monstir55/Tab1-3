@@ -1,0 +1,147 @@
+-- Steal A Brainrot Script UI
+-- Credits: Hamstirzy
+
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- MAIN GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "StealABrainrotUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+-- MAIN FRAME
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 420, 0, 300)
+Main.Position = UDim2.new(0.5, -210, 0.5, -150)
+Main.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Main.BorderSizePixel = 0
+Main.Parent = ScreenGui
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 10)
+
+-- TITLE
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundTransparency = 1
+Title.Text = "Steal A Brainrot Script"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 18
+Title.Parent = Main
+
+-- CREDITS
+local Credits = Instance.new("TextLabel")
+Credits.Size = UDim2.new(1, -10, 0, 20)
+Credits.Position = UDim2.new(0, 0, 1, -22)
+Credits.BackgroundTransparency = 1
+Credits.Text = "by Hamstirzy"
+Credits.TextColor3 = Color3.fromRGB(150, 150, 150)
+Credits.Font = Enum.Font.Gotham
+Credits.TextSize = 12
+Credits.TextXAlignment = Enum.TextXAlignment.Right
+Credits.Parent = Main
+
+-- TAB BAR
+local TabBar = Instance.new("Frame")
+TabBar.Size = UDim2.new(1, -20, 0, 35)
+TabBar.Position = UDim2.new(0, 10, 0, 45)
+TabBar.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+TabBar.Parent = Main
+Instance.new("UICorner", TabBar).CornerRadius = UDim.new(0, 8)
+
+local UIList = Instance.new("UIListLayout", TabBar)
+UIList.FillDirection = Enum.FillDirection.Horizontal
+UIList.Padding = UDim.new(0, 5)
+
+-- CONTENT
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, -20, 1, -115)
+Content.Position = UDim2.new(0, 10, 0, 90)
+Content.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Content.Parent = Main
+Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 8)
+
+-- TAB SYSTEM
+local Tabs = {}
+local CurrentTab = nil
+local TabButtons = {}
+
+local function createTab(name)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0, 120, 1, 0)
+	btn.Text = name
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 14
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+	btn.Parent = TabBar
+	btn.AutoButtonColor = false
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+	local frame = Instance.new("Frame")
+	frame.Size = UDim2.new(1, 0, 1, 0)
+	frame.BackgroundTransparency = 1
+	frame.Visible = false
+	frame.Parent = Content
+
+	Tabs[name] = frame
+	TabButtons[name] = btn
+
+	btn.MouseButton1Click:Connect(function()
+		for tName, v in pairs(Tabs) do
+			v.Visible = false
+			TabButtons[tName].BackgroundColor3 = Color3.fromRGB(40, 40, 40) -- reset color
+		end
+		frame.Visible = true
+		btn.BackgroundColor3 = Color3.fromRGB(70, 130, 255) -- highlight selected tab
+		CurrentTab = name -- update current tab
+	end)
+
+	return frame
+end
+
+-- CREATE TABS
+local InstantTP = createTab("Instant Tp")
+local LuckBooster = createTab("Luck Booster")
+local Other = createTab("Other")
+InstantTP.Visible = true
+TabButtons["Instant Tp"].BackgroundColor3 = Color3.fromRGB(70, 130, 255) -- highlight default tab
+CurrentTab = "Instant Tp"
+
+-- RUN SCRIPT BUTTON
+local RunButton = Instance.new("TextButton")
+RunButton.Size = UDim2.new(0, 200, 0, 40)
+RunButton.Position = UDim2.new(0.5, -100, 0.9, -20)
+RunButton.Text = "Run Script"
+RunButton.Font = Enum.Font.GothamBold
+RunButton.TextSize = 15
+RunButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+RunButton.BackgroundColor3 = Color3.fromRGB(70, 130, 255)
+RunButton.Parent = Main
+Instance.new("UICorner", RunButton).CornerRadius = UDim.new(0, 8)
+
+RunButton.MouseButton1Click:Connect(function()
+	if CurrentTab == "Instant Tp" then
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/Monstir55/Hamstirzy_Instantp/refs/heads/main/Sab"))()
+	elseif CurrentTab == "Luck Booster" then
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/ZZZHubScript/32/refs/heads/main/QEQWE"))()
+	elseif CurrentTab == "Other" then
+		print("Other tab script goes here")
+	end
+end)
+
+-- HIDE/SHOW BUTTON
+local HideButton = Instance.new("TextButton")
+HideButton.Size = UDim2.new(0, 25, 0, 25)
+HideButton.Position = UDim2.new(0, 5, 0, 5)
+HideButton.BackgroundColor3 = Color3.fromRGB(70, 130, 255)
+HideButton.Text = ""
+HideButton.Parent = ScreenGui
+Instance.new("UICorner", HideButton).CornerRadius = UDim.new(0, 50)
+
+local hidden = false
+HideButton.MouseButton1Click:Connect(function()
+	hidden = not hidden
+	Main.Visible = not hidden
+end)
